@@ -1,0 +1,37 @@
+aidl_interface {
+    name: "joystick_aidl_honeycomb",
+    srcs: ["aidl/com/honeycomb/joystick_honeycomb/IJoystick.aidl"],
+    local_include_dir: "aidl",
+    owner: "honeycomb",
+    unstable: true,
+    backend: {
+        cpp: {
+            enabled: true,
+        },
+        ndk: {
+            enabled: true,
+        },
+        java: {
+            enabled: true,
+        },
+    },
+}
+
+cc_binary {
+    name: "joystick_daemon_honeycomb",
+    srcs: [
+        "src/joystick_daemon_honeycomb.cpp",
+    ],
+    shared_libs: [
+        "libjoystick_hal_honeycomb",
+        "libbase",
+        "liblog",
+        "libbinder_ndk",
+        "joystick_aidl_honeycomb-ndk",
+    ],
+    init_rc: ["joystick_honeycomb.rc"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

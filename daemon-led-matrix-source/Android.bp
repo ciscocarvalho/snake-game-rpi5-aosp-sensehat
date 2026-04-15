@@ -1,0 +1,37 @@
+aidl_interface {
+    name: "ledmatrix_aidl_honeycomb",
+    srcs: ["aidl/com/honeycomb/ledmatrix_honeycomb/ILedMatrix.aidl"],
+    local_include_dir: "aidl",
+    owner: "honeycomb",
+    unstable: true,
+    backend: {
+        cpp: {
+            enabled: true,
+        },
+        ndk: {
+            enabled: true,
+        },
+        java: {
+            enabled: true,
+        },
+    },
+}
+
+cc_binary {
+    name: "ledmatrix_daemon_honeycomb",
+    srcs: [
+        "src/ledmatrix_daemon_honeycomb.cpp",
+    ],
+    shared_libs: [
+        "libmatriz_led_hal_honeycomb",
+        "libbase",
+        "liblog",
+        "libbinder_ndk",
+        "ledmatrix_aidl_honeycomb-ndk",
+    ],
+    init_rc: ["ledmatrix_honeycomb.rc"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

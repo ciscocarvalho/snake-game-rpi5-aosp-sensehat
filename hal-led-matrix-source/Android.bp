@@ -1,0 +1,30 @@
+cc_library_shared {
+    name: "libmatriz_led_hal_honeycomb",
+    srcs: ["LedMatrixHAL.cpp"],
+    vendor: true,
+    export_include_dirs: ["."],
+    static_libs: [
+        "libi2c_shared_honeycomb",
+    ],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+cc_binary {
+    name: "matriz_led_honeycomb",
+    srcs: ["ledmatrix_cli.cpp"],
+    vendor: true,
+    shared_libs: [
+        "libmatriz_led_hal_honeycomb",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
